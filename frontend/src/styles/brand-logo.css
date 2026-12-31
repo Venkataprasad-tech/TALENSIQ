@@ -1,0 +1,88 @@
+/* =========================================================
+   TALENSIQ — BRAND LOGO
+   Path: frontend/src/styles/brand-logo.css   (NEW FILE)
+   Sizes and colours match the headers you already have:
+   40px icon, 18px Nunito name, 9px uppercase tagline, ember accent.
+   ========================================================= */
+
+.tq-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #f5f5f4;
+  font-family: "Nunito", system-ui, "Segoe UI", Roboto, sans-serif;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tq-mark {
+  display: block;
+  flex: none;
+  border-radius: 30%;
+  filter: drop-shadow(0 8px 16px rgba(255, 106, 26, 0.32));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s;
+}
+
+a.tq-logo:hover .tq-mark,
+button:hover > .tq-logo .tq-mark,
+.tq-logo:hover .tq-mark {
+  transform: translateY(-2px) rotate(-4deg);
+  filter: drop-shadow(0 12px 22px rgba(255, 106, 26, 0.5));
+}
+
+.tq-logo__text {
+  display: grid;
+  gap: 5px;
+}
+
+.tq-logo__name {
+  color: #f5f5f4;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.tq-logo__name b {
+  color: #ff8a3d;
+  font-weight: 800;
+}
+
+.tq-logo__tagline {
+  color: #6f6f6b;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+/* sizes */
+.tq-logo--sm { gap: 10px; }
+.tq-logo--sm .tq-logo__name { font-size: 16px; }
+
+.tq-logo--lg { gap: 14px; }
+.tq-logo--lg .tq-logo__name { font-size: 22px; letter-spacing: -0.5px; }
+.tq-logo--lg .tq-logo__tagline { font-size: 10px; }
+
+/* the satellite node gently pulses, like a live signal */
+.tq-mark__node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tqNode 2.8s ease-in-out infinite;
+}
+
+@keyframes tqNode {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.14); }
+}
+
+/* small screens: icon + name only (same as the old headers) */
+@media (max-width: 520px) {
+  .tq-logo__tagline { display: none; }
+  .tq-logo__name { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tq-mark__node { animation: none; }
+  .tq-mark, .tq-logo:hover .tq-mark { transition: none; transform: none; }
+}
